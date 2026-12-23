@@ -90,3 +90,5 @@ label{font-weight:650;font-size:16px}
 .bench{padding:18px;gap:16px}.bench{grid-template-columns:minmax(0,1fr)}.scope{grid-row:auto}.nums{grid-auto-flow:column;grid-auto-columns:1fr}
 .nums.tight{gap:16px}.nums.tight dd{font-size:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.seg+.seg{margin-top:10px}

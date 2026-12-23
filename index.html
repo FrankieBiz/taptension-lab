@@ -95,7 +95,7 @@
       <div class="row"><div class="meter"><span>Match</span><i><em id="mbar"></em></i><output id="mval">0.00</output></div><button id="lock" class="big" type="button">Lock it in</button></div>
     </div>
     <p class="note" id="match-msg" role="status">Clean signal first. Then it gets noisy.</p>
-    <p class="fine">Engineers call this cross-correlation. The software would do it 100 times a second and hide any reading with a poor match.</p>
+    <p class="fine">Engineers call this cross-correlation. The software would do it for every tap, 100 times a second, and hide any reading with a poor match.</p>
   </div>
 </section>
 
@@ -117,13 +117,14 @@
   </div>
 </section>
 
-<section class="band paper" id="circuit" data-lab="Fix the sensor">
+<section class="band paper" id="circuit" data-lab="Hear the whisper">
   <div class="wrap">
-    <h2>One tiny part decides if the sensor can hear the wave</h2>
-    <p class="lead2">The sensor board ships with a filter that ignores anything faster than 50 wiggles a second. Our wave wiggles about 1,100 times a second. Swap capacitor C4 and watch what gets through.</p>
+    <h2>The sensor whispers, so record it well and turn it back up</h2>
+    <p class="lead2">The sensor board ships with a filter made for slow movement. Our wave wiggles about 1,100 times a second, so the filter shrinks it about 20 times. We could swap a part the size of a grain of sand. Or we could leave it alone, record the whisper very finely, and undo the filter in software. Try all four combinations.</p>
     <div class="bench plain">
-      <div class="seg" id="caps" role="group" aria-label="Capacitor C4"></div>
-      <canvas id="capc" role="img" aria-label="The wave before and after the filter"></canvas>
+      <div class="seg" id="caps" role="group" aria-label="Recorder"></div>
+      <div class="seg" id="undo" role="group" aria-label="Software"></div>
+      <canvas id="capc" role="img" aria-label="The wave in the tendon and what the recording shows"></canvas>
       <p id="cap-msg" class="note" role="status"></p>
     </div>
     <h3>Then the signal takes this route</h3>
@@ -153,7 +154,7 @@
       <p>If the method works, speed squared against tension makes a straight line.</p>
       <div class="row"><button id="rec" class="big" type="button">Record this point</button><button id="clr" type="button">Clear</button></div>
       <p class="note" id="strap-msg" role="status">Record five points, spread out.</p>
-      <p class="fine">Speed is the square root of tension divided by weight per meter. This strap is 50 grams per meter. Points land a little under the dashed prediction because the sensors add weight.</p>
+      <p class="fine">Speed is the square root of tension divided by weight per meter. This strap is two layers thick, about 95 grams per meter, because the sensors are heavy enough to spoil the reading on a thin one. Points land a little under the dashed prediction because the sensors still add a little weight.</p>
     </div>
     <div class="rig">
       <canvas id="bolt" tabindex="0" role="slider" aria-label="Tightening bolt" aria-valuemin="10" aria-valuemax="200" aria-valuenow="40"></canvas>

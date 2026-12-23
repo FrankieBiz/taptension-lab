@@ -1,0 +1,14 @@
+import{$,C,clamp,finish,fit,lab,say,txt}from'./core.js';
+import{tap,measure}from'./dsp.js';
+const F=[{n:'Take out the foam',s:'30% of the tap leaks through the cuff',m:'The leaked tap hits both sensors at once and drags the answer off. Foam between tapper and sensors is not optional.'},{n:'Tap too softly',s:'0.3 g at the sensor, not 2 g',m:'The dots scatter. The wave is getting lost in the noise, so aim for about 1 g or more, as gently as will do it.'},{n:'Mismatch the sensors',s:'one lags by 15 millionths of a second',m:'Tight dots, wrong place. This one is sneaky because it looks clean. Tapping both sensors side by side reveals the lag so it can be subtracted.'},{n:'Listen too slowly',s:'3,200 readings a second, not 50,000',m:'One reading every 312 millionths of a second cannot time a gap of 180. This rules out many cheap digital sensors.'}];
+const on=[0,0,0,0],seen=new Set(),sw=$('#sw'),k=fit($('#scat')),tv=$('#truev');let dots=[],acc=0,truth=55,ts=55;
+sw.innerHTML=F.map(f=>`<button type="button" aria-pressed="false">${f.n}<small>${f.s}</small></button>`).join('');
+[...sw.children].forEach((b,i)=>b.onclick=()=>{on[i]^=1;b.setAttribute('aria-pressed',!!on[i]);dots=[];if(on[i]){seen.add(i);say('#faults-msg',F[i].m,seen.size===4);if(seen.size===4)finish('faults')}else say('#faults-msg',on.some(Boolean)?'One less problem.':'Back to a healthy build.')});
+tv.oninput=()=>{truth=+tv.value;dots=[]};
+// about a third of the shake survives the sensor's own filter at this frequency
+const KEEP=.35,one=()=>measure(tap({v:truth,g:KEEP*(on[1]?.3:2),leak:on[0]?.3:0,late:on[2]?1.5e-5:0,fs:on[3]?3200:50000}));
+lab($('#scat'),dt=>{acc+=dt;let c=0;while(acc>.045&&c++<3){acc-=.045;dots.push({v:one().v,a:0});if(dots.length>90)dots.shift()}acc=Math.min(acc,.2);ts+=(truth-ts)*Math.min(1,dt*10);
+  const{g,w,h}=k,lo=Math.max(0,ts-32),hi=lo+64,Y=v=>h-20-clamp((v-lo)/(hi-lo),-.02,1.03)*(h-44),l=52;g.clearRect(0,0,w,h);for(let v=Math.ceil(lo/10)*10;v<=hi;v+=10){g.strokeStyle='#ffffff1c';g.lineWidth=1.5;g.beginPath();g.moveTo(l,Y(v));g.lineTo(w,Y(v));g.stroke();txt(g,v,l-12,Y(v),15,'#fff','right',500)}txt(g,'m/s, dots with a ring are off the chart',l+6,12,14,'#fff','left',500);
+  g.strokeStyle=C.s1d;g.lineWidth=4;g.beginPath();g.moveTo(l,Y(ts));g.lineTo(w,Y(ts));g.stroke();txt(g,'true speed',w-8,Y(ts)-16,16,C.s1d,'right',700);
+  dots.forEach((d,i)=>{d.a=Math.min(1,d.a+dt*6);const x=l+14+(i+90-dots.length)/90*(w-l-28),off=d.v>hi||d.v<lo;g.fillStyle=C.fire;g.beginPath();g.arc(x,Y(d.v),4+3.5*(1-d.a)+1.5,0,7);g.fill();if(off){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}});
+  if(dots.length>8){const s=dots.map(d=>d.v).sort((a,b)=>a-b),e=dots.map(d=>Math.abs(d.v-truth)/truth).sort((a,b)=>a-b),m=s[s.length>>1];$('#f-t').textContent=truth;$('#f-m').textContent=m>130?'over 130':m.toFixed(0);const q=e[e.length>>1]*100;$('#f-e').textContent=q>99?'over 99%':q.toFixed(q<10?1:0)+'%'}});

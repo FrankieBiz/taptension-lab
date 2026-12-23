@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TAPTENSION lab</title>
+<meta name="description" content="Pull a tendon, tap it, and time the wave. Nine hands-on labs that explain how a student ankle cuff could show Achilles tendon load.">
+<meta property="og:title" content="TAPTENSION lab">
+<meta property="og:description" content="Pull a tendon, tap it, and time the wave. Nine hands-on labs.">
+<meta property="og:image" content="share.jpg">
+<meta name="theme-color" content="#1c100d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c100d'/%3E%3Cpath d='M3 16h7c2 0 2-9 4-9s2 18 4 18 2-9 4-9h7' fill='none' stroke='%23f0512b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#pull">Skip to the labs</a>
+<nav id="rail" aria-label="Labs">
+  <canvas id="railc" aria-hidden="true"></canvas>
+  <ol id="stops"></ol>
+  <button id="snd" type="button" aria-pressed="false">Sound off</button>
+</nav>
+
+<main>
+<section class="band fire" id="pull" data-lab="Pull and tap">
+  <div class="wrap">
+    <h1 id="h1"><span>A tight tendon</span> <span>carries a <b>tap faster</b></span></h1>
+    <p class="lead">That one fact is the whole project. Drag the tendon to the right to load it, then tap it anywhere and watch the wave run past two sensors.</p>
+  </div>
+  <div class="tendon"><canvas id="tendon" role="img" aria-label="A tendon you can pull and tap. A wave travels along it past two sensors."></canvas></div>
+  <div class="wrap">
+    <div class="bench">
+      <div class="ctl">
+        <label for="load">How hard the calf is pulling</label>
+        <input id="load" type="range" min="0" max="100" value="18">
+        <button id="tap" class="big" type="button">Tap it</button>
+      </div>
+      <div class="scope"><canvas id="scope" role="img" aria-label="What each sensor feels over time"></canvas></div>
+      <dl class="nums">
+        <div><dt>Gap between sensors</dt><dd id="n-gap">0.40 ms</dd></div>
+        <div><dt>Wave speed</dt><dd id="n-v">25 m/s</dd></div>
+      </dl>
+    </div>
+    <p class="note" id="pull-msg" role="status">Try both ends: get the wave under 20 m/s, then over 70.</p>
+    <p class="fine">Shown 600 times slower than real life. The sensors are 10 mm apart, so speed is 10 mm divided by the gap. The wavy fibers are real too: collagen is crimped at rest and straightens as it is loaded.</p>
+  </div>
+</section>
+
+<section class="band paper" id="why" data-lab="See the problem">
+  <div class="wrap two">
+    <div>
+      <h2>Eight heel raises can hide eight different loads</h2>
+      <p>After an Achilles rupture, loading the tendon again is part of the treatment. A physical therapist decides how much using the calendar, pain, and how many heel raises you can do.</p>
+      <p>None of those shows how hard the tendon is actually pulling. Drag the divider to uncover what the therapist can't see today.</p>
+      <p class="note" id="why-msg" role="status">Pull the divider all the way left.</p>
+    </div>
+    <div class="reveal" id="reveal">
+      <canvas id="whyc" role="img" aria-label="Eight identical repetitions on one side, eight uneven tendon loads on the other"></canvas>
+      <input id="wipe" type="range" min="0" max="100" value="12" aria-label="Uncover the hidden load">
+    </div>
+  </div>
+  <div class="wrap facts">
+    <div><strong>Week 2 to 12</strong><p>How widely 27 US academic hospitals differ on when full weight is allowed. <a href="https://pubmed.ncbi.nlm.nih.gov/29310456/">Source</a></p></div>
+    <div><strong>A quarter less</strong><p>Heel-raise work done by the injured leg a year after rupture, in a Swedish trial. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6311576/">Source</a></p></div>
+    <div><strong>Pain is a poor gauge</strong><p>In 24 male runners with tendon pain, pain and tendon force were not meaningfully linked. <a href="https://pubmed.ncbi.nlm.nih.gov/36640640/">Source</a></p></div>
+  </div>
+  <div class="wrap"><p class="who"><b>Who it's for:</b> a physical therapist, in a supervised session, with a rupture patient who is out of the walking boot and cleared for heel raises.</p></div>
+</section>
+
+<section class="band ink" id="cuff" data-lab="Take the cuff apart">
+  <div class="stage">
+    <div id="three"><p id="load3">Loading the 3D cuff</p></div>
+    <div class="over">
+      <h2>Take the cuff apart</h2>
+      <p>Spin it. Slide it open. Pick a part to see what it does. The tap runs at whatever speed you left the first lab on.</p>
+      <div class="sl"><label for="xray">See through</label><input id="xray" type="range" min="0" max="100" value="0"></div>
+      <div class="sl"><label for="boom">Take apart</label><input id="boom" type="range" min="0" max="100" value="0"></div>
+      <button id="tap3" class="big" type="button">Send a tap up the tendon</button>
+    </div>
+    <div class="card" id="part" aria-live="polite"></div>
+  </div>
+  <div class="wrap"><div class="chips" id="parts"></div>
+  <p class="note" id="cuff-msg" role="status">Look at five parts.</p>
+  <p class="fine">Concept model at true part sizes. Nothing has been built yet.</p></div>
+</section>
+
+<section class="band paper" id="match" data-lab="Find the gap by hand">
+  <div class="wrap">
+    <h2>Be the computer: slide one signal onto the other</h2>
+    <p class="lead2">Both sensors feel the same bump, one slightly later. Drag the blue signal left until it sits on the green one. How far you moved it is the gap.</p>
+    <div class="bench plain">
+      <canvas id="matchc" class="grab" tabindex="0" role="slider" aria-label="Shift of the second sensor signal" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0"></canvas>
+      <canvas id="corr" role="img" aria-label="Match score for every shift tried so far"></canvas>
+      <div class="row"><div class="meter"><span>Match</span><i><em id="mbar"></em></i><output id="mval">0.00</output></div><button id="lock" class="big" type="button">Lock it in</button></div>
+    </div>
+    <p class="note" id="match-msg" role="status">Clean signal first. Then it gets noisy.</p>
+    <p class="fine">Engineers call this cross-correlation. The software would do it 100 times a second and hide any reading with a poor match.</p>
+  </div>
+</section>
+
+<section class="band skin" id="percent" data-lab="Do a heel raise">
+  <div class="wrap two">
+    <div>
+      <h2>Everyone gets their own zero and their own hundred</h2>
+      <p>The link between wave speed and tendon stress varies by about a third from person to person. So the cuff never claims a force. It compares you with you.</p>
+      <ol class="steps" id="psteps"><li>Heel down. Set zero.</li><li>Hold a two-leg raise. Set 100.</li><li>Land four raises in the target band.</li></ol>
+      <div class="row"><button id="pset" class="big" type="button">Set zero</button><button id="pwho" type="button">Switch person</button><button id="pslip" type="button">Slip the cuff</button></div>
+      <p class="note" id="percent-msg" role="status">Keep the heel down and set zero.</p>
+      <p class="fine">Example numbers. No one has published wave speeds for heel raises, so that is something we would measure.</p>
+    </div>
+    <div class="raise">
+      <canvas id="legc" role="img" aria-label="A foot rising onto its toes"></canvas>
+      <div class="vs"><label for="lift">Lift</label><input id="lift" type="range" min="0" max="140" value="0"></div>
+      <canvas id="idx" role="img" aria-label="Tendon load index over time"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="circuit" data-lab="Fix the sensor">
+  <div class="wrap">
+    <h2>One tiny part decides if the sensor can hear the wave</h2>
+    <p class="lead2">The sensor board ships with a filter that ignores anything faster than 50 wiggles a second. Our wave wiggles about 1,100 times a second. Swap capacitor C4 and watch what gets through.</p>
+    <div class="bench plain">
+      <div class="seg" id="caps" role="group" aria-label="Capacitor C4"></div>
+      <canvas id="capc" role="img" aria-label="The wave before and after the filter"></canvas>
+      <p id="cap-msg" class="note" role="status"></p>
+    </div>
+    <h3>Then the signal takes this route</h3>
+    <div class="chain" id="chain"></div>
+    <p class="fine"><a href="img/wiring.png">Open the full wiring diagram</a></p>
+  </div>
+</section>
+
+<section class="band ink" id="faults" data-lab="Break it on purpose">
+  <div class="wrap">
+    <h2>Break it on purpose</h2>
+    <p class="lead2">These are the four things most likely to ruin the reading. Turn one on and see how far the dots stray from the true speed. Every dot is a simulated tap, measured live in your browser.</p>
+    <div class="switches" id="sw"></div>
+    <div class="scatter"><canvas id="scat" role="img" aria-label="Measured speed for each tap against the true speed"></canvas></div>
+    <div class="row wide"><div class="sl grow"><label for="truev">True wave speed</label><input id="truev" type="range" min="15" max="80" value="55"></div>
+      <dl class="nums tight"><div><dt>True</dt><dd id="f-t">55</dd></div><div><dt>Typical reading</dt><dd id="f-m">55</dd></div><div><dt>Typical miss</dt><dd id="f-e">1%</dd></div></dl></div>
+    <p class="note" id="faults-msg" role="status">Try all four.</p>
+    <p class="fine">A simple computer model with clean wave shapes. A real tendon will be messier.</p>
+  </div>
+</section>
+
+<section class="band fire" id="strap" data-lab="Prove it on a strap">
+  <div class="wrap two">
+    <div>
+      <h2>Before a person, prove it on a strap</h2>
+      <p>On a leg nobody knows the true tension. On a strap with a scale, we do. Turn the bolt, let the speed settle, and record a point. Do it at five different tensions.</p>
+      <p>If the method works, speed squared against tension makes a straight line.</p>
+      <div class="row"><button id="rec" class="big" type="button">Record this point</button><button id="clr" type="button">Clear</button></div>
+      <p class="note" id="strap-msg" role="status">Record five points, spread out.</p>
+      <p class="fine">Speed is the square root of tension divided by weight per meter. This strap is 50 grams per meter. Points land a little under the dashed prediction because the sensors add weight.</p>
+    </div>
+    <div class="rig">
+      <canvas id="bolt" tabindex="0" role="slider" aria-label="Tightening bolt" aria-valuemin="10" aria-valuemax="200" aria-valuenow="40"></canvas>
+      <canvas id="fit" role="img" aria-label="Speed squared against tension"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="judge" data-lab="Face the judges">
+  <div class="wrap">
+    <h2>Now explain it without overselling it</h2>
+    <p class="lead2" id="j-lead">First, sort ten lines. Which ones could you say to a clinician with a straight face?</p>
+    <div id="deck"></div>
+    <p class="note" id="judge-msg" role="status"></p>
+  </div>
+</section>
+
+<section class="band ink" id="next">
+  <div class="wrap">
+    <h2 id="endh">Finish the labs to tighten your string</h2>
+    <p class="lead2" id="endp"></p>
+  </div>
+  <canvas id="final" role="img" aria-label="Your string. Move across it to strum."></canvas>
+  <div class="wrap">
+    <h3>What happens next</h3>
+    <div class="plan" id="plan"></div>
+    <div class="two honest">
+      <div><h3>What we don't know yet</h3><ul>
+        <li>Whether low-cost sensors give a clean signal on a real leg</li>
+        <li>How much the reading shifts when the cuff is refitted</li>
+        <li>Whether seeing tendon load helps anyone recover. We found no study that shows it</li></ul></div>
+      <div><h3>Credit where it's due</h3><p>The method is called shear wave tensiometry. It was invented and patented at the University of Wisconsin-Madison. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5913259/">Read their 2018 paper</a>. Our part is a low-cost student build and a live display.</p></div>
+    </div>
+    <p class="fine">Student concept for a hackathon. Nothing has been built or tested. Not a medical device and not medical advice. The code on this page is for learning only and will not be used in the project.</p>
+  </div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

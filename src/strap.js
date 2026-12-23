@@ -7,7 +7,7 @@ let la;const A=p=>Math.atan2(p.y-k.h*.5,p.x-bx());const bx=()=>k.w-Math.min(108,
 drag(cv,(p,t)=>{const a=A(p);if(t==='move'){let d=a-la;d=Math.atan2(Math.sin(d),Math.cos(d));set(T+d/(2*Math.PI)*38)}la=a});
 cv.onkeydown=e=>{const d={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5}[e.key];if(d){e.preventDefault();set(T+d)}};
 const reg=()=>{const n=pts.length,X=pts.map(p=>p.t),Y=pts.map(p=>p.v**2),mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(X[i]-mx)*(Y[i]-my);sxx+=(X[i]-mx)**2;syy+=(Y[i]-my)**2}const m=sxy/(sxx||1e-9);return{m,b:my-m*mx,r2:sxy**2/((sxx*syy)||1e-9)}};
-$('#rec').onclick=()=>{if(pts.some(p=>Math.abs(p.t-T)<9))return say('#strap-msg','You already have a point near here. Turn the bolt more.');pts.push({t:T,v:meas()});pluck(meas());
+$('#rec').onclick=()=>{if(pts.some(p=>Math.abs(p.t-T)<9))return say('#strap-msg','You already have a point near here. Turn the dial more.');pts.push({t:T,v:meas()});pluck(meas());
   if(pts.length<5)say('#strap-msg',`${5-pts.length} more to go. Spread them out.`);else{const r=reg(),sp=Math.max(...pts.map(p=>p.t))-Math.min(...pts.map(p=>p.t));if(sp<100)say('#strap-msg','Good line, but all bunched up. Add a point far from the rest.');else{say('#strap-msg',`Straight line. Fit score ${r.r2.toFixed(2)} out of 1. Our pass mark is 0.90.`,r.r2>=.9);if(r.r2>=.9)finish('strap')}}};
 $('#clr').onclick=()=>{pts=[];say('#strap-msg','Record five points, spread out.')};
 lab(cv,(dt,t)=>{jv+=(randn()*.012-jit)*dt*9;jit=clamp(jit+jv*dt*3,-.025,.025);wob*=Math.exp(-dt*3);const{g,w,h}=k,m=h*.5,x1=bx()-52,sx=w*.13;g.clearRect(0,0,w,h);

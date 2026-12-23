@@ -24,20 +24,20 @@ lab(cv,dt=>{now+=dt;for(const t of taps)t.s+=dt/SLOW*state.v;taps=taps.filter(t=
   const edge=(s,ex)=>{for(let i=0;i<=w;i+=6){const q=i/w,th=H*(1.02-.16*load)*(1+.5*Math.pow(Math.abs(q-.52)*1.75,3));const yy=m+s*th+u(q*VIEW,amp)+ex;i&&s<0||s>0?g.lineTo(s<0?i:w-i,s<0?yy:0):g.moveTo(i,yy)}};
   const th=q=>H*(1.02-.16*load)*(1+.5*Math.pow(Math.abs(q-.52)*1.75,3));
   const path=o=>{g.beginPath();for(let i=0;i<=w+6;i+=6)g.lineTo(i,m-th(i/w)+u(i/w*VIEW,amp)+o);for(let i=w+6;i>=0;i-=6)g.lineTo(i,m+th(i/w)+u(i/w*VIEW,amp)+o);g.closePath()};
-  path(13);g.fillStyle='#b93414';g.fill();path(0);g.fillStyle='#ffe9dd';g.fill();g.save();g.clip();
+  path(0);g.save();g.shadowColor=C.hot;g.shadowBlur=(14+34*load)*(w<600?.7:1);g.fillStyle='#6b2a0e';g.fill();g.restore();g.save();g.clip();
   const crimp=(1-load)**1.6*h*.022;
   for(let f=0;f<N;f++){const q=(f+.5)/N*2-1;g.beginPath();for(let i=-10;i<=w+10;i+=5){const x=i/w,c=crimp*Math.sin((i-pull*8)*.052+f*.55);g.lineTo(i,m+q*th(x)+u(x*VIEW,amp)+c)}
-    g.strokeStyle=f%3===0?'#f39a78':f%3===1?'#ffc9b1':'#e97a55';g.lineWidth=f%3===1?3.4:2;g.stroke()}
+    g.strokeStyle=f%3===0?'#ff8a4c':f%3===1?'#ffc9a4':'#e2581f';g.lineWidth=f%3===1?3.4:2;g.stroke()}
   g.restore();
   // tapper and sensors ride on the band
   const top=x=>m-th(x/VIEW)+u(x,amp);
-  const vib=taps.some(t=>t.s/state.v<3e-4)?4:0;box(X(X0),top(X0)+vib,'Tapper',C.ink,'#fff');
-  [[S1,'Sensor 1',C.s1],[S2,'Sensor 2',C.s2]].forEach(([x,n,c],i)=>{const e=Math.abs(u(x,1));if(e>.14)hits[i]=now;box(X(x),top(x),n,c,'#fff',Math.max(0,1-(now-hits[i])*3))});
-  g.strokeStyle=C.ink;g.lineWidth=2;const yb=m+th(.5)+26;g.beginPath();g.moveTo(X(S1),yb-7);g.lineTo(X(S1),yb+7);g.moveTo(X(S1),yb);g.lineTo(X(S2),yb);g.moveTo(X(S2),yb-7);g.lineTo(X(S2),yb+7);g.stroke();txt(g,'10 mm',(X(S1)+X(S2))/2,yb+17,w<600?14:16,C.ink,'center',750);
-  txt(g,'heel',14,h-14,16);txt(g,w<600?'pull':'pull this way',w-44,h-14,16,C.ink,'right');g.lineWidth=3;g.beginPath();const ax=w-14;g.moveTo(ax-20,h-14);g.lineTo(ax,h-14);g.lineTo(ax-7,h-21);g.moveTo(ax,h-14);g.lineTo(ax-7,h-7);g.stroke();
-  function box(x,y,n,c,t,glow=0){const W=w<600?66:100,Hh=w<600?28:34;if(glow){g.fillStyle='#fff';g.globalAlpha=glow*.75;g.beginPath();g.roundRect(x-W/2-9,y-Hh-15,W+18,Hh+18,14);g.fill();g.globalAlpha=1}g.fillStyle=c;g.beginPath();g.roundRect(x-W/2,y-Hh-6,W,Hh,6);g.fill();g.beginPath();g.moveTo(x-8,y-7);g.lineTo(x+8,y-7);g.lineTo(x,y+3);g.fill();txt(g,n,x,y-Hh/2-6,w<600?13:17,t,'center',700)}
+  const vib=taps.some(t=>t.s/state.v<3e-4)?4:0;box(X(X0),top(X0)+vib,'Tapper',C.hot,C.ink);
+  [[S1,'Sensor 1',C.s1d],[S2,'Sensor 2',C.s2d]].forEach(([x,n,c],i)=>{const e=Math.abs(u(x,1));if(e>.14)hits[i]=now;box(X(x),top(x),n,c,C.ink,Math.max(0,1-(now-hits[i])*3))});
+  g.strokeStyle='#fff';g.lineWidth=2;const yb=m+th(.5)+26;g.beginPath();g.moveTo(X(S1),yb-7);g.lineTo(X(S1),yb+7);g.moveTo(X(S1),yb);g.lineTo(X(S2),yb);g.moveTo(X(S2),yb-7);g.lineTo(X(S2),yb+7);g.stroke();txt(g,'10 mm',(X(S1)+X(S2))/2,yb+17,w<600?14:16,'#fff','center',750);
+  txt(g,'heel',14,h-14,16,'#fff');txt(g,w<600?'pull':'pull this way',w-44,h-14,16,'#fff','right');g.lineWidth=3;g.beginPath();const ax=w-14;g.moveTo(ax-20,h-14);g.lineTo(ax,h-14);g.lineTo(ax-7,h-21);g.moveTo(ax,h-14);g.lineTo(ax-7,h-7);g.stroke();
+  function box(x,y,n,c,t,glow=0){const W=w<600?Math.min(66,w*.158):100,Hh=w<600?28:34;if(glow){g.fillStyle='#fff';g.globalAlpha=glow*.75;g.beginPath();g.roundRect(x-W/2-9,y-Hh-15,W+18,Hh+18,14);g.fill();g.globalAlpha=1}g.fillStyle=c;g.beginPath();g.roundRect(x-W/2,y-Hh-6,W,Hh,6);g.fill();g.beginPath();g.moveTo(x-8,y-7);g.lineTo(x+8,y-7);g.lineTo(x,y+3);g.fill();txt(g,n,x,y-Hh/2-6,w<600?12:17,t,'center',700)}
 });
 // scope: newest complete tap, true shape against true time
 lab($('#scope'),()=>{const{g,w,h}=sc;g.clearRect(0,0,w,h);const T=.0034,X=t=>74+t/T*(w-84),v=state.v,t1=(S1-X0)/v,t2=(S2-X0)/v,cur=taps.length?taps.at(-1).s/v:1;
   [[h*.27,t1,C.s1,'Sensor 1'],[h*.66,t2,C.s2,'Sensor 2']].forEach(([y,a,c,n])=>{txt(g,n,0,y,15,c,'left',750);for(const[al,lim]of[[.22,T],[1,Math.min(T,cur)]]){g.beginPath();g.globalAlpha=al;for(let t=0;t<=lim;t+=T/320)g.lineTo(X(t),y-wave(t-a)*h*.2);g.strokeStyle=c;g.lineWidth=3;g.lineJoin='round';g.stroke()}g.globalAlpha=1});
-  const y=h-11;g.fillStyle=C.fire;g.fillRect(X(t1),y-5,Math.max(2,X(t2)-X(t1)),10);g.strokeStyle='#1c100d55';g.lineWidth=1.5;g.setLineDash([4,4]);g.beginPath();g.moveTo(X(t1),h*.2);g.lineTo(X(t1),y);g.moveTo(X(t2),h*.6);g.lineTo(X(t2),y);g.stroke();g.setLineDash([]);txt(g,'gap',X(t2)+8,y,15,C.ink,'left',700)});
+  const y=h-11;g.fillStyle=C.fire;g.fillRect(X(t1),y-5,Math.max(2,X(t2)-X(t1)),10);g.strokeStyle='#0b162655';g.lineWidth=1.5;g.setLineDash([4,4]);g.beginPath();g.moveTo(X(t1),h*.2);g.lineTo(X(t1),y);g.moveTo(X(t2),h*.6);g.lineTo(X(t2),y);g.stroke();g.setLineDash([]);txt(g,'gap',X(t2)+8,y,15,C.ink,'left',700)});

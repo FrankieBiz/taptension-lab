@@ -9,8 +9,8 @@
 <meta property="og:description" content="Pull a tendon, tap it, and time the wave. Nine hands-on labs.">
 <meta property="og:image" content="https://frankiebiz.github.io/taptension-lab/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1c100d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c100d'/%3E%3Cpath d='M3 16h7c2 0 2-9 4-9s2 18 4 18 2-9 4-9h7' fill='none' stroke='%23f0512b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1626">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1626'/%3E%3Cpath d='M3 16h7c2 0 2-9 4-9s2 18 4 18 2-9 4-9h7' fill='none' stroke='%23ff8a4c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -62,7 +62,7 @@
   </div>
   <div class="wrap facts">
     <div><strong>Week 2 to 12</strong><p>How widely 27 US academic hospitals differ on when full weight is allowed. <a href="https://pubmed.ncbi.nlm.nih.gov/29310456/">Source</a></p></div>
-    <div><strong>A quarter less</strong><p>Heel-raise work done by the injured leg a year after rupture, in a Swedish trial. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6311576/">Source</a></p></div>
+    <div><strong>A quarter less</strong><p>Heel-raise work done by the injured leg a year after rupture, across five pooled trials. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6311576/">Source</a></p></div>
     <div><strong>Pain is a poor gauge</strong><p>In 24 male runners with tendon pain, pain and tendon force were not meaningfully linked. <a href="https://pubmed.ncbi.nlm.nih.gov/36640640/">Source</a></p></div>
   </div>
   <div class="wrap"><p class="who"><b>Who it's for:</b> a physical therapist, in a supervised session, with a rupture patient who is out of the walking boot and cleared for heel raises.</p></div>
@@ -74,7 +74,7 @@
     <div class="over">
       <h2>Take the cuff apart</h2>
       <p>Spin it. Slide it open. Pick a part to see what it does. The tap runs at whatever speed you left the first lab on.</p>
-      <div class="sl"><label for="xray">See through</label><input id="xray" type="range" min="0" max="100" value="0"></div>
+      <div class="sl"><label for="xray">See through</label><input id="xray" type="range" min="0" max="100" value="75"></div>
       <div class="sl"><label for="boom">Take apart</label><input id="boom" type="range" min="0" max="100" value="0"></div>
       <button id="tap3" class="big" type="button">Send a tap up the tendon</button>
     </div>
@@ -129,7 +129,7 @@
     </div>
     <h3>Then the signal takes this route</h3>
     <div class="chain" id="chain"></div>
-    <p class="fine"><a href="img/wiring.png">Open the full wiring diagram</a></p>
+    <p class="fine">Full wiring: <a href="img/wiring-sensors.png">the two sensors</a> and <a href="img/wiring-tapper.png">the tapper</a></p>
   </div>
 </section>
 

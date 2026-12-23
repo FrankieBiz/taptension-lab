@@ -22,10 +22,10 @@ lab($('#legc'),dt=>{L+=(tgt-L)*Math.min(1,dt*(still?60:9));const{g,w,h:H}=k,S=Ma
   // dashed goal line for a two-leg raise
   if(step===1){const a=24*Math.PI/180,y=py+(-150*Math.sin(a)+ -4*Math.cos(a))*S;g.setLineDash([9,8]);g.strokeStyle=C.ink;g.lineWidth=2.5;g.beginPath();g.moveTo(8,y);g.lineTo(px-60*S,y);g.stroke();g.setLineDash([]);txt(g,'two-leg raise',8,y+18,15)}
   // leg and foot as one soft shape
-  g.fillStyle='#e58a68';g.beginPath();const c=(p,a,b)=>g.bezierCurveTo(...p,...a,...b);
+  g.fillStyle='#8dbdec';g.beginPath();const c=(p,a,b)=>g.bezierCurveTo(...p,...a,...b);
   g.moveTo(dx+62*S,top);c([dx+60*S,rise-190*S],[dx+34*S,rise-110*S],[dx+31*S,rise-26*S]);c([dx+36*S,rise+2*S],R(-46,-56),R(-6,-40));c(R(24,-30),R(62,-30),[px+66*S,py-10*S]);c([px+74*S,py+8*S],[px+40*S,py+9*S],R(0,9));c(R(-40,8),R(-70,-4),R(-104,6));c(R(-140,16),R(-172,4),R(-164,-34));c(R(-158,-66),[dx-46*S,rise-60*S],[dx-50*S,rise-120*S]);c([dx-60*S,rise-190*S],[dx-86*S,rise-240*S],[dx-78*S,top]);g.fill();
   // tendon: thicker colour as load rises
-  g.lineCap='round';g.strokeStyle='#ffe9dd';g.lineWidth=17*S;g.beginPath();g.moveTo(...hb);g.bezierCurveTo(dx-44*S,rise-40*S,dx-42*S,rise-110*S,dx-58*S,rise-230*S);g.stroke();
+  g.lineCap='round';g.strokeStyle='#fff4ec';g.lineWidth=17*S;g.beginPath();g.moveTo(...hb);g.bezierCurveTo(dx-44*S,rise-40*S,dx-42*S,rise-110*S,dx-58*S,rise-230*S);g.stroke();
   g.strokeStyle=C.fire;g.lineWidth=(3+9*Math.min(1.2,L))*S;g.stroke();
   // cuff
   g.save();g.translate(dx-8*S,rise-66*S);g.fillStyle=C.ink;g.beginPath();g.roundRect((-58-(slip<1?6:0))*S,(slip<1?16:0)*S,100*S,46*S,9*S);g.fill();g.fillStyle=C.s1d;g.fillRect(-58*S,(slip<1?16:0)*S,100*S,4*S);g.restore();
@@ -36,5 +36,5 @@ lab($('#legc'),dt=>{L+=(tgt-L)*Math.min(1,dt*(still?60:9));const{g,w,h:H}=k,S=Ma
 });
 lab($('#idx'),dt=>{acc+=dt;const v=idx();while(acc>.03){acc-=.03;trace.push(v===null?null:v+(Math.random()-.5)*2.4);if(trace.length>330)trace.shift()}
   const{g,w,h:H}=q,Y=a=>H-24-clamp(a,-8,150)/150*(H-44),l=46;g.clearRect(0,0,w,H);if(v===null){txt(g,step===0?'No reading until zero and 100 are set':'Zero set. Waiting for 100',w/2,H/2,17,C.ink,'center',650);return}
-  g.fillStyle='#bfeceb';g.fillRect(l,Y(85),w-l,Y(60)-Y(85));txt(g,'target',l+8,Y(72.5),14.5,C.s1,'left',700);for(const a of[0,100]){g.strokeStyle='#1c100d2e';g.lineWidth=1.5;g.beginPath();g.moveTo(l,Y(a));g.lineTo(w,Y(a));g.stroke();txt(g,a,l-10,Y(a),15,C.ink,'right')}
+  g.fillStyle='#bfeceb';g.fillRect(l,Y(85),w-l,Y(60)-Y(85));txt(g,'target',l+8,Y(72.5),14.5,C.s1,'left',700);for(const a of[0,100]){g.strokeStyle='#0b16262e';g.lineWidth=1.5;g.beginPath();g.moveTo(l,Y(a));g.lineTo(w,Y(a));g.stroke();txt(g,a,l-10,Y(a),15,C.ink,'right')}
   g.beginPath();let pen=false;trace.forEach((a,i)=>{if(a===null){pen=false;return}const x=l+(i+330-trace.length)/330*(w-l-92);pen?g.lineTo(x,Y(a)):g.moveTo(x,Y(a));pen=true});g.strokeStyle=C.s2;g.lineWidth=3.5;g.lineJoin='round';g.stroke();txt(g,Math.round(v),w-12,clamp(Y(v),26,H-26),38,C.s2,'right',800);if(hold>0){g.fillStyle=C.s1;g.fillRect(l,Y(60)+2,(w-l)*hold,5)}});

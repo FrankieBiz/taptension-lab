@@ -1,6 +1,6 @@
 // Shared helpers, state, sound and the tendon-string progress rail.
 export const $=s=>document.querySelector(s), clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t;
-export const C={ink:'#1c100d',fire:'#f0512b',s1:'#0b7480',s2:'#1f4fc4',s1d:'#4ed6cf',s2d:'#93b3ff',skin:'#ffd5c2'};
+export const C={ink:'#0b1626',fire:'#f2632f',hot:'#ff8a4c',s1:'#0b7480',s2:'#1f4fc4',s1d:'#3fe0d0',s2d:'#6fb4ff',skin:'#dfeaf5'};
 export const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const state={v:25};
 export const FONT='Archivo,"Helvetica Neue",Arial,sans-serif';

@@ -15,12 +15,12 @@ $('#lock').onclick=()=>{if(locked){n=(n+1)%R.length;load();say('#match-msg',n?(n
   $('#lock').textContent=n<2?'Next signal':'Play again';if(n===2)finish('match')};
 load();
 lab(cv,(dt,t)=>{const{g,w,h}=k,p=ppx(),m=h/2,A=h*.3/R[n].g;g.clearRect(0,0,w,h);
-  g.strokeStyle='#1c100d1f';g.lineWidth=2;g.beginPath();g.moveTo(0,m);g.lineTo(w,m);g.stroke();
+  g.strokeStyle='#0b16261f';g.lineWidth=2;g.beginPath();g.moveTo(0,m);g.lineTo(w,m);g.stroke();
   const line=(a,c,o,lw)=>{g.beginPath();for(let i=0;i<a.length;i++){const x=10+(i-o)*p;if(x>-20&&x<w+20)g.lineTo(x,m-a[i]*A)}g.strokeStyle=c;g.lineWidth=lw;g.lineJoin='round';g.stroke()};
   line(sg.a,C.s1,0,6);line(sg.b,C.s2,s,4);
   txt(g,'Sensor 1',12,20,17,C.s1,'left',750);txt(g,'Sensor 2',w-12,20,17,C.s2,'right',750);
   if(!moved){const x=w*.55+Math.sin(t*3)*7;txt(g,'drag left',x+18,h-24,18,C.ink,'left',750);g.strokeStyle=C.ink;g.lineWidth=3.5;g.lineCap='round';g.beginPath();g.moveTo(x+8,h-24);g.lineTo(x-28,h-24);g.lineTo(x-18,h-33);g.moveTo(x-28,h-24);g.lineTo(x-18,h-15);g.stroke()}
 });
-lab($('#corr'),()=>{const{g,w,h}=q,X=l=>w-14-l/MAX*(w-28),Y=c=>h-22-Math.max(-.25,c)*(h-40)*.9-6;g.clearRect(0,0,w,h);g.strokeStyle='#1c100d33';g.lineWidth=2;g.beginPath();g.moveTo(14,h-16);g.lineTo(w-14,h-16);g.stroke();
+lab($('#corr'),()=>{const{g,w,h}=q,X=l=>w-14-l/MAX*(w-28),Y=c=>h-22-Math.max(-.25,c)*(h-40)*.9-6;g.clearRect(0,0,w,h);g.strokeStyle='#0b162633';g.lineWidth=2;g.beginPath();g.moveTo(14,h-16);g.lineTo(w-14,h-16);g.stroke();
   g.beginPath();let pen=false;for(let l=0;l<=MAX;l++){if(seen[l]===undefined){pen=false;continue}pen?g.lineTo(X(l),Y(seen[l])):g.moveTo(X(l),Y(seen[l]));pen=true}g.strokeStyle=C.fire;g.lineWidth=4;g.lineJoin='round';g.stroke();
   const l=Math.round(s);g.fillStyle=C.ink;g.beginPath();g.arc(X(l),Y(seen[l]??0),8,0,7);g.fill();txt(g,'score at every position you tried',14,12,15,C.ink,'left',600)});
